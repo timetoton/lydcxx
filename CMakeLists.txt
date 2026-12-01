@@ -16,6 +16,7 @@ add_executable(lyd
     src/main/main.cc
     src/renderer/splash.cc
     src/renderer/balance.cc
+    src/io/GetInput.cc
 )
 
 target_include_directories(lyd PRIVATE
