@@ -7,7 +7,7 @@
 void
 menu()
 {
-    std::vector<std::string_view> tobj = {"1. Test", "2. Exit"};
+    static std::vector<std::string_view> tobj = {"1. Test", "2. Exit"};
 
     for (size_t index = 0; index <= tobj.size() - 1; index++)
     {
