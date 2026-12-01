@@ -2,6 +2,7 @@
 
 #include "Renderer/splash.h"
 #include "Renderer/balance.h"
+#include "io/GetInput.h"
 
 #include "Data.hpp"
 
@@ -13,6 +14,7 @@ main(void)
     // TODO: rend system
     splash();
     Balance(Data.Money);
+    GetInput(Data.input);
 
     return 0;
 }
