@@ -4,7 +4,7 @@
 #include "io/GetInput.h"
 
 int
-GetInput(int DataInput)
+GetInput(int& DataInput)
 {
     while (true)
     {

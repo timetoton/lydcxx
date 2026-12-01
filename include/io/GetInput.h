@@ -2,4 +2,4 @@
 
 
 int
-GetInput(int DataInput);
+GetInput(int& DataInput);
