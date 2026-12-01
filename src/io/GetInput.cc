@@ -17,6 +17,6 @@ GetInput(int& DataInput)
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-        return 1;
+        continue;
     }
 }
