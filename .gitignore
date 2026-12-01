@@ -1,0 +1,5 @@
+# Build directories
+build/
+
+# Generated compile database for clangd
+compile_commands.json
