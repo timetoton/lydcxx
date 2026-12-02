@@ -1,12 +1,12 @@
 # 🎰 lyd
 
-![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=white)
-![ASM](https://img.shields.io/badge/ASM-NASM-6E4C13?style=for-the-badge)
-![GCC](https://img.shields.io/badge/GCC-16.2.1-6A3D9A?style=for-the-badge)
-![CMake](https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=for-the-badge&logo=cmake&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-x86--64-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![C++23](https://img.shields.io/badge/C%2B%2B-23-0A7BDC?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=0A7BDC)
+![C](https://img.shields.io/badge/C-5C7CFA?style=for-the-badge&logo=c&logoColor=white&labelColor=5C7CFA)
+![ASM](https://img.shields.io/badge/ASM-NASM-F76707?style=for-the-badge&labelColor=F76707)
+![GCC](https://img.shields.io/badge/GCC-16.2.1-9C36B5?style=for-the-badge&labelColor=9C36B5)
+![CMake](https://img.shields.io/badge/CMake-3.20%2B-1C9ED8?style=for-the-badge&logo=cmake&logoColor=white&labelColor=1C9ED8)
+![Linux](https://img.shields.io/badge/Linux-x86--64-FCC624?style=for-the-badge&logo=linux&logoColor=black&labelColor=FCC624)
+![MIT](https://img.shields.io/badge/License-MIT-2F9E44?style=for-the-badge&labelColor=2F9E44)
 
 A small terminal casino game for Linux written in C++23, built around in-game currency.
 
