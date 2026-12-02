@@ -19,6 +19,6 @@ Tlib::Playdialog(const std::vector<Dialog> &DataDialog)
     {
         Tclear();
         write(1, DataDialog[index].text.data(), DataDialog[index].text.size());
-        sleep(1);
+        sleep(DataDialog[index].ms);
     }
 }
