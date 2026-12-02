@@ -6,6 +6,8 @@
 
 #include "Data.hpp"
 
+extern "C" void TClear();
+
 class Tlib {
 public:
     static void Tclear();
