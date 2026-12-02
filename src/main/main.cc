@@ -14,12 +14,11 @@
 int
 main(void)
 {
-    Tlib lib;
     PlayerData Data = {.Money = 1000, .input = 0, .gamestate = true};
 
     while (Data.gamestate)
     {
-        lib.Tclear();
+        Tlib::Tclear();
         splash();
         Balance(Data.Money);
         menu();
