@@ -9,7 +9,7 @@
 
 void
 Tlib::Tclear() {
-    write(1, "\033[2J\033[H", 7 );
+    TClear();
 }
 
 void
