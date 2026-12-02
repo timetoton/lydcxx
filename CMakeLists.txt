@@ -19,6 +19,8 @@ add_executable(lyd
     src/renderer/menu.cc
     src/io/GetInput.cc
     src/io/controller.cc
+
+    src/Tlib/Tlib.cc
 )
 
 target_include_directories(lyd PRIVATE
