@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.20)
 
 project(lyd LANGUAGES CXX VERSION 0.1.0)
 
+enable_language(ASM_NASM)
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -23,6 +25,7 @@ add_executable(lyd
     src/io/controller.cc
 
     src/Tlib/Tlib.cc
+    src/ASMC/clear.asm
 )
 
 target_include_directories(lyd PRIVATE
