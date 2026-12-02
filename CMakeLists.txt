@@ -17,6 +17,8 @@ add_executable(lyd
     src/renderer/splash.cc
     src/renderer/balance.cc
     src/renderer/menu.cc
+    src/renderer/history.cc
+
     src/io/GetInput.cc
     src/io/controller.cc
 
