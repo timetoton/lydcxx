@@ -19,9 +19,10 @@ main(void)
 {
     PlayerData Data = {.Money = 1000, .input = 0, .gamestate = true};
 
+    PlayHistory();
+
     while (Data.gamestate)
     {
-        PlayHistory();
         Tlib::Tclear();
         splash();
         Balance(Data.Money);
