@@ -10,6 +10,7 @@ controller(int& DataInput)
     {   
         case 1:
             std::println("There’s supposed to be something here, but I haven’t done it yet.\n");
+            for (;;);
             break;
         case 2:
             _exit(0);
