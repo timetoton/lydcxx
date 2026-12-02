@@ -1,3 +1,5 @@
+// See the LICENSE file for license information.
+
 #include "Renderer/getcolorforbalance.h"
 #include "Renderer/TerminalColorANSI.h"
 
