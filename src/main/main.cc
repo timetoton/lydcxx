@@ -1,5 +1,3 @@
-// lyd - terminal casino game
-// Written by timetoton.
 // See the LICENSE file for license information.
 
 #include <iostream>
@@ -7,6 +5,7 @@
 #include "Renderer/splash.h"
 #include "Renderer/balance.h"
 #include "Renderer/menu.h"
+#include "Renderer/history.h"
 
 #include "io/GetInput.h"
 #include "io/controller.h"
@@ -22,6 +21,7 @@ main(void)
 
     while (Data.gamestate)
     {
+        PlayHistory();
         Tlib::Tclear();
         splash();
         Balance(Data.Money);
