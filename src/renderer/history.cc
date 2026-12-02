@@ -6,9 +6,9 @@
 #include "Tlib/Tlib.h"
 #include "Data.hpp"
 
-const std::vector<Dialog> DdG = {
-    {"I suppose there ought to be a story here, but, well, I haven’t come up with one yet—right?\n", 5},
-    {"Sorry XDDD\n", 5}
+static const std::vector<Dialog> DdG = {
+    {"I suppose there ought to be a story here, but, well, I haven’t come up with one yet—right?\n", 2},
+    {"Sorry XDDD\n", 2}
 };
 
 void
