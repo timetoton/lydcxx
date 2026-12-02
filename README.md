@@ -2,9 +2,9 @@
 
 ![C++, CMake, Linux, Git, GitHub](https://skillicons.dev/icons?i=cpp,cmake,linux,git,github)
 
-A small terminal casino game for Linux written in C++23. Play with in-game currency, pick games from the menu, and watch your balance change.
+A small terminal casino game for Linux written in C++23, built around in-game currency.
 
-> **Status:** early development. The core loop, menu, and rendering foundation are in place; actual casino games are next.
+> **Status:** early development.
 
 ## Features
 
@@ -38,14 +38,6 @@ cmake -S . -B build
 cmake --build build
 ./build/lyd
 ```
-
-## Roadmap
-
-- [ ] Slot machine
-- [ ] Blackjack
-- [ ] Roulette
-- [ ] Save/load system
-- [ ] Raw-mode input (no Enter key)
 
 ## Project structure
 
