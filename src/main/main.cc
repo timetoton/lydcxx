@@ -1,3 +1,7 @@
+// lyd - terminal casino game
+// Written by timetoton.
+// See the LICENSE file for license information.
+
 #include <iostream>
 
 #include "Renderer/splash.h"

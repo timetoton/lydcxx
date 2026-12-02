@@ -1,3 +1,5 @@
+// See the LICENSE file for license information.
+
 #include <print>
 #include <string_view>
 #include <iterator>

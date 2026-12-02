@@ -1,3 +1,5 @@
+// See the LICENSE file for license information.
+
 #include <unistd.h>
 
 #include <string_view>
@@ -7,7 +9,7 @@
 void
 splash(void)
 {
-    static constexpr std::string_view text =
+    static constexpr const std::string_view text =
         "\n"
         "\n"
         "\n"
