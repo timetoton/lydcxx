@@ -1,49 +1,67 @@
-# lyd
+# 🎰 lyd
 
-terminal casino game for linux. you play with game money. not real money. real money bad. game money good.
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/23)
+[![CMake](https://img.shields.io/badge/CMake-3.20%2B-064F8C?logo=cmake&logoColor=white)](https://cmake.org/)
+[![Platform](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)](#-requirements)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## what is this
+A small terminal casino game for Linux written in C++23. Play with in-game currency, pick games from the menu, and watch your balance change.
 
-i am linux user. we love terminal games. so i think why not make casino. it is simple. no GUI. just terminal colors ascii art and menu.
+> **Status:** early development. The core loop, menu, and rendering foundation are in place; actual casino games are next.
 
-you start with 1000 game money. you can play games and win or lose. all money is virtual. no real bets. no real casino. just fun project.
+## ✨ Features
 
-## why
+- Colored ANSI splash screen
+- Balance display and interactive menu
+- Intro dialogue playback with configurable delays
+- Screen clearing via a small NASM routine
+- Standard library only — no external dependencies
 
-because terminal is best. it work on weak PC. it work over ssh. it look cool. also i want practice C++ and make small game with balance menu and casino logic.
+## 🛠 Tech stack
 
-## tech
+| Component     | Details                    |
+| ------------- | -------------------------- |
+| Language      | C++23                      |
+| Build system  | CMake 3.20+                |
+| Assembler     | NASM (x86-64 Linux)        |
+| Terminal UI   | ANSI escape codes          |
+| Dependencies  | none                       |
 
-- C++23
-- CMake for build
-- standard library only. no external dependencies
-- ANSI escape codes for colors
-- clangd for editor support
+## 📦 Requirements
 
-## build and run
+- Linux on x86-64
+- CMake 3.20 or newer
+- NASM
+- A compiler with C++23 support (tested with GCC 16)
 
-need cmake and compiler with C++23 support
+## 🚀 Build & run
 
-```
+```bash
 cmake -S . -B build
 cmake --build build
 ./build/lyd
 ```
 
-## status
+## 🗺 Roadmap
 
-work in progress. maybe 1 percent done. right now it show splash and balance and simple menu.
+- [ ] Slot machine
+- [ ] Blackjack
+- [ ] Roulette
+- [ ] Save/load system
+- [ ] Raw-mode input (no Enter key)
 
-next plans:
-
-- slots
-- blackjack
-- roulette
-- save system
-
-## structure
+## 📁 Project structure
 
 ```
 include/    headers
-src/        source files
+src/
+  ASMC/     assembly routines
+  Tlib/     terminal helpers
+  io/       input handling and menu controller
+  main/     entry point
+  renderer/ splash, menu, balance, and history
 ```
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
