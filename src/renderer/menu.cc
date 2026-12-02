@@ -9,7 +9,7 @@
 void
 menu()
 {
-    static std::string_view tobj[] = {"1. Test", "2. Exit"};
+    static std::string_view tobj[] = {"1. Slots", "2. Exit"};
 
     for (size_t index = 0; index < std::size(tobj); index++)
     {
