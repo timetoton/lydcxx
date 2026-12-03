@@ -35,28 +35,35 @@ cmake --build build
 ├── README.md
 ├── include/
 │   ├── Data.hpp                   PlayerData and Dialog
+│   ├── Games/
+│   │   └── slots.h                slots game stub
 │   ├── Renderer/
 │   │   ├── balance.h              balance output
+│   │   ├── getcolorforbalance.h   balance color selection
 │   │   ├── history.h              intro
 │   │   ├── menu.h                 menu
-│   │   └── splash.h               splash screen
+│   │   ├── splash.h               splash screen
+│   │   └── TerminalColorANSI.h    ANSI color constants
 │   ├── Tlib/
 │   │   └── Tlib.h                 terminal helpers
 │   └── io/
+│       ├── controller.h           menu selection handling
 │       ├── GetInput.h             input
-│       └── controller.h           menu selection handling
+│       └── makebid.h              bet placement
 └── src/
     ├── ASMC/
     │   └── clear.asm              screen clear via syscall
     ├── Tlib/
     │   └── Tlib.cc
     ├── io/
+    │   ├── controller.cc
     │   ├── GetInput.cc
-    │   └── controller.cc
+    │   └── makebid.cc
     ├── main/
     │   └── main.cc                entry point
     └── renderer/
         ├── balance.cc
+        ├── getcolorforbalance.cc
         ├── history.cc
         ├── menu.cc
         └── splash.cc
