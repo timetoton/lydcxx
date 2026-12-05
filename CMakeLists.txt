@@ -28,6 +28,8 @@ add_executable(lyd
 
     src/Tlib/Tlib.cc
     src/ASMC/clear.asm
+
+    src/games/slots.cc
 )
 
 target_include_directories(lyd PRIVATE
