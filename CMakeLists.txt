@@ -26,6 +26,8 @@ add_executable(lyd
     src/io/controller.cc
     src/io/makebid.cc
 
+    src/main/iswin.cc
+    
     src/Tlib/Tlib.cc
     src/ASMC/clear.asm
 
