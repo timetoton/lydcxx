@@ -4,5 +4,5 @@
 
 #include "../Data.hpp"
 
-void
+int
 makebid(PlayerData& PData);
