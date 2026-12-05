@@ -9,7 +9,6 @@
 
 #include "io/GetInput.h"
 #include "io/controller.h"
-#include "io/makebid.h"
 
 #include "Tlib/Tlib.h"
 
@@ -21,7 +20,7 @@ main(void)
     PlayerData Data = {.Money = 1000, .input = 0, .bid = 0, .gamestate = true};
 
     PlayHistory();
-    makebid(Data);
+    
 
     while (Data.gamestate)
     {
@@ -30,7 +29,7 @@ main(void)
         Balance(Data.Money);
         menu();
         GetInput(Data.input);
-        controller(Data.input);
+        controller(Data);
     }
 
     return 0;
