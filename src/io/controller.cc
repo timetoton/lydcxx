@@ -4,15 +4,16 @@
 #include <unistd.h>
 
 #include "io/controller.h"
+#include "Games/slots.h"
+#include <Data.hpp>
 
 void
-controller(int& DataInput)
+controller(PlayerData & PD)
 {
-    switch (DataInput)
+    switch (PD.input)
     {   
         case 1:
-            std::println("There’s supposed to be something here, but I haven’t done it yet.\n");
-            for (;;);
+            slots(PD);
             break;
         case 2:
             _exit(0);
