@@ -2,4 +2,7 @@
 
 #pragma once
 
-// nothing
+#include "Data.hpp"
+
+void
+slots(PlayerData& PD);
