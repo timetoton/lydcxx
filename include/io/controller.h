@@ -2,5 +2,8 @@
 
 #pragma once
 
+#include "Data.hpp"
+#include <Games/slots.h>
+
 void
-controller(int& DataInput);
+controller(PlayerData & PD);
