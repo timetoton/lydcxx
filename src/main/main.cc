@@ -1,7 +1,5 @@
 // See the LICENSE file for license information.
 
-#include <iostream>
-
 #include "Renderer/splash.h"
 #include "Renderer/balance.h"
 #include "Renderer/menu.h"
