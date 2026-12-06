@@ -1,23 +1,10 @@
-# 🎰 lyd
+# lyd
 
-![C++23](https://img.shields.io/badge/C%2B%2B-23-0A7BDC?style=for-the-badge&logo=cplusplus&logoColor=white&labelColor=0A7BDC)
-![C](https://img.shields.io/badge/C-5C7CFA?style=for-the-badge&logo=c&logoColor=white&labelColor=5C7CFA)
-![ASM](https://img.shields.io/badge/ASM-NASM-F76707?style=for-the-badge&labelColor=F76707)
-![GCC](https://img.shields.io/badge/GCC-16.2.1-9C36B5?style=for-the-badge&labelColor=9C36B5)
-![CMake](https://img.shields.io/badge/CMake-3.20%2B-1C9ED8?style=for-the-badge&logo=cmake&logoColor=white&labelColor=1C9ED8)
-![Linux](https://img.shields.io/badge/Linux-x86--64-FCC624?style=for-the-badge&logo=linux&logoColor=black&labelColor=FCC624)
-![MIT](https://img.shields.io/badge/License-MIT-2F9E44?style=for-the-badge&labelColor=2F9E44)
+Маленькое терминальное казино для Linux на C++23. Стартуешь с 1000 кредитов, цель — накопить 2kkk, иначе игра кончается.
 
-A small terminal casino game for Linux written in C++23, built around in-game currency.
+## Как собрать
 
-## Requirements
-
-- Linux x86-64
-- CMake 3.20+
-- NASM
-- A compiler with C++23 support (tested with GCC 16.2.1)
-
-## Build
+Нужны CMake 3.20+, NASM и компилятор с C++23 (я собирал на GCC 16.2.1).
 
 ```bash
 cmake -S . -B build
@@ -25,50 +12,61 @@ cmake --build build
 ./build/lyd
 ```
 
-## Project structure
+## Структура
 
 ```
 .
-├── CMakeLists.txt      build configuration
-├── compile_flags.txt   clangd flags
-├── LICENSE             MIT license
+├── CMakeLists.txt          сборка, C++23 + NASM, список исходников
+├── compile_flags.txt       флаги для clangd
+├── LICENSE                 MIT
 ├── README.md
-├── include/
-│   ├── Data.hpp                   PlayerData and Dialog
+│
+├── include/                заголовки
+│   ├── Data.hpp                        структуры PlayerData и Dialog
 │   ├── Games/
-│   │   └── slots.h                slots game stub
+│   │   └── slots.h                     интерфейс слотов
+│   ├── main/
+│   │   └── iswin.h                     проверка победы/проигрыша
+│   ├── io/
+│   │   ├── controller.h                обработка выбора из меню
+│   │   ├── GetInput.h                  ввод числа
+│   │   └── makebid.h                   ставка
 │   ├── Renderer/
-│   │   ├── balance.h              balance output
-│   │   ├── getcolorforbalance.h   balance color selection
-│   │   ├── history.h              intro
-│   │   ├── menu.h                 menu
-│   │   ├── splash.h               splash screen
-│   │   └── TerminalColorANSI.h    ANSI color constants
-│   ├── Tlib/
-│   │   └── Tlib.h                 terminal helpers
-│   └── io/
-│       ├── controller.h           menu selection handling
-│       ├── GetInput.h             input
-│       └── makebid.h              bet placement
-└── src/
+│   │   ├── balance.h                   вывод баланса
+│   │   ├── getcolorforbalance.h        цвет баланса
+│   │   ├── history.h                   вступление
+│   │   ├── menu.h                      меню
+│   │   ├── splash.h                    заставка
+│   │   └── TerminalColorANSI.h         ANSI-цвета
+│   └── Tlib/
+│       └── Tlib.h                      терминальные хелперы
+│
+└── src/                    код
     ├── ASMC/
-    │   └── clear.asm              screen clear via syscall
-    ├── Tlib/
-    │   └── Tlib.cc
+    │   └── clear.asm                   очистка экрана через syscall
+    ├── games/
+    │   └── slots.cc                    слоты (пока заглушка)
     ├── io/
-    │   ├── controller.cc
-    │   ├── GetInput.cc
-    │   └── makebid.cc
+    │   ├── controller.cc               запуск действия по пункту меню
+    │   ├── GetInput.cc                 чтение ввода
+    │   └── makebid.cc                  списание ставки
     ├── main/
-    │   └── main.cc                entry point
-    └── renderer/
-        ├── balance.cc
-        ├── getcolorforbalance.cc
-        ├── history.cc
-        ├── menu.cc
-        └── splash.cc
+    │   ├── main.cc                     точка входа, главный цикл
+    │   └── iswin.cc                    конец игры при 2kkk или нуле
+    ├── renderer/
+    │   ├── balance.cc                  строка баланса
+    │   ├── getcolorforbalance.cc       красный до 500, иначе зелёный
+    │   ├── history.cc                  диалог с банком
+    │   ├── menu.cc                     пункты меню
+    │   └── splash.cc                   логотип
+    └── Tlib/
+        └── Tlib.cc                     очистка экрана и проигрывание диалогов
 ```
 
-## License
+## Кратко
 
-MIT — see [LICENSE](LICENSE).
+`main.cc` крутит цикл: очистка экрана, заставка, проверка конца игры, баланс, меню, ввод, `controller`. `controller` по цифре запускает слоты или выходит. Слоты просят ставку через `makebid`, которая списывает деньги с `PlayerData`. Весь вывод в терминал — в `renderer`, очистка экрана — ассемблерная `TClear` из `clear.asm`, обёрнутая в `Tlib`.
+
+## Лицензия
+
+MIT, см. [LICENSE](LICENSE).
