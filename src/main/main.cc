@@ -8,6 +8,8 @@
 #include "io/GetInput.h"
 #include "io/controller.h"
 
+#include "main/iswin.h"
+
 #include "Tlib/Tlib.h"
 
 #include "Data.hpp"
@@ -24,6 +26,7 @@ main(void)
     {
         Tlib::Tclear();
         splash();
+        if (iswin(Data)) { continue;  }
         Balance(Data.Money);
         menu();
         GetInput(Data.input);
