@@ -12,4 +12,5 @@ class Tlib {
 public:
     static void Tclear();
     static void Playdialog(const std::vector<Dialog> & DataDialog);
+    static int TRandom(int min, int max);
 };
