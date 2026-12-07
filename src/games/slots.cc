@@ -8,7 +8,5 @@
 void
 slots(PlayerData &PD)
 {
-  makebid(PD);
-  std::println("stub\n");
-  for (;;);  
+  makebid(PD); 
 }
