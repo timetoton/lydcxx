@@ -30,7 +30,8 @@ add_executable(lyd
     
     src/Tlib/Tlib.cc
     src/ASMC/clear.asm
-
+    src/ASMC/cmpjackpot.asm
+    
     src/games/slots.cc
 )
 
