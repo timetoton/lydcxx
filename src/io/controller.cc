@@ -19,5 +19,5 @@ controller(PlayerData & PD)
             _exit(0);
         default:
             std::println("enter a valid value\n");
-        }
+    }
 }
