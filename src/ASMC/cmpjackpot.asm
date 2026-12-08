@@ -4,7 +4,7 @@ global cmpjackpot
 cmpjackpot:
    xor eax,eax
    mov ecx, dword [rdx]
-   add ecx, 1000
+   lea ecx, [rcx*2 + 1000]
    cmp edi,777
    cmove eax,ecx
    add dword[rsi], eax

@@ -1,6 +1,5 @@
 #include <print>
 #include <unistd.h>
-#include <utility>
 
 #include "io/makebid.h"
 #include "Tlib/Tlib.h"
@@ -20,7 +19,7 @@ slots(PlayerData &PD)
   
   std::println("[ {} ] [ {} ] [ {} ]", GambleRandom / 100, (GambleRandom / 10) % 10, GambleRandom % 10);
   
-  if (cmpjackpot(777, &PD.Money, &PD.bid) == 0 ) { if (cmpcommon(GambleRandom, PD.Money, PD.bid) != 0)
+  if (cmpjackpot(GambleRandom, &PD.Money, &PD.bid) == 0 ) { if (cmpcommon(GambleRandom, PD.Money, PD.bid) != 0)
     { std::println("Unlucky!\n"); }  
    } 
   sleep(3);
