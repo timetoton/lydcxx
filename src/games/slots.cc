@@ -1,4 +1,5 @@
 #include <print>
+#include <iostream>
 #include <unistd.h>
 
 #include "Renderer/TerminalColorANSI.h"
@@ -44,7 +45,11 @@ slots(PlayerData &PD)
     if (basic_roll < T.MAX_ROLL)
     {
       PD.Money += T.bonus + PD.bid * T.mult;
-      std::println("[ {} ] [ {} ] [ {} ]", T.symbol, T.symbol, T.symbol);
+      for (int index = 0; index < 3; index++)
+      {
+          std::cout << " [ " << T.symbol << " ] " << std::flush; 
+          sleep(1);
+      }
       sleep(3);
       return;
     } 
