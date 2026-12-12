@@ -1,4 +1,5 @@
 #include <print>
+#include <iostream>
 #include <unistd.h>
 
 #include "Renderer/TerminalColorANSI.h"
@@ -20,8 +21,8 @@ struct SlotsChance {
 
 static constexpr SlotsChance Table[] = {
   { 0.001, 1337, 1337, 1337},
-  { 30.5, 5, 1500, 5 },
-  { 80.9, 3, 1200, 4},
+  { 30.5, 2, 2000, 5 },
+  { 80.9, 0, 1000, 4},
   { 100, 0, 500, 3},
   { 200, 0, 300, 2},
 };
@@ -44,7 +45,11 @@ slots(PlayerData &PD)
     if (basic_roll < T.MAX_ROLL)
     {
       PD.Money += T.bonus + PD.bid * T.mult;
-      std::println("[ {} ] [ {} ] [ {} ]", T.symbol, T.symbol, T.symbol);
+      for (int index = 0; index < 3; index++)
+      {
+          std::cout << " [ " << T.symbol << " ] " << std::flush; 
+          sleep(1);
+      }
       sleep(3);
       return;
     } 
