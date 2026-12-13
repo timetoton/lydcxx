@@ -5,6 +5,7 @@
 
 #include "io/controller.h"
 #include "Games/slots.h"
+#include "Games/coin.h"
 #include <Data.hpp>
 
 void
@@ -16,6 +17,9 @@ controller(PlayerData & PD)
             slots(PD);
             break;
         case 2:
+            coingame(PD);
+            break;
+        case 3:
             _exit(0);
         default:
             std::println("enter a valid value\n");
