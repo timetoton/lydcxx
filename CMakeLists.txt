@@ -25,7 +25,7 @@ add_executable(lyd
     src/io/GetInput.cc
     src/io/controller.cc
     src/io/makebid.cc
-
+    src/io/getinputcoin.cc
     src/main/iswin.cc
     
     src/Tlib/Tlib.cc

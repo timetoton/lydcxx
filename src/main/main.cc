@@ -17,7 +17,7 @@
 int
 main(void)
 {
-    PlayerData Data = {.Money = 1000, .input = 0, .bid = 0, .gamestate = true};
+    PlayerData Data = {.Money = 1000, .input = 0, .bid = 0, .coinget = 0, .gamestate = true};
 
     PlayHistory();
     

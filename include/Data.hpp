@@ -8,6 +8,7 @@ struct PlayerData {
     int Money;
     int input;
     int bid;
+    int coinget;
     bool gamestate;
 };
 

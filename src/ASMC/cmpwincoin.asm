@@ -4,15 +4,16 @@ global cmpwin
 ; rsi = money (address)
 ; rdx = bid (address)
 ; edi = random value
-; ecx = pay
+; ecx = input
+; r10d = pay
 
 cmpwin:
-	mov ecx, dword [rsi] ; ecx = money value
-	add ecx, dword [rdx] ; ecx + bid (If the player wins, the bet will be returned!)
+	mov r10d, dword [rsi] ; ecx = money value
+	add r10d, dword [rdx] ; ecx + bid (If the player wins, the bet will be returned!)
 	mov dword [rdx], 0
 
-	lea ecx, [rcx*2] ; ecx * 2
-	cmp edi, 4
+	lea r10d, [r10*2] ; ecx * 2
+	cmp edi, ecx
 	je payment
 
 	; losing branch22
@@ -22,7 +23,7 @@ cmpwin:
 
 
 payment:
-	add dword[rsi], ecx
+	add dword[rsi], r10d
 	mov eax,0
 	ret
 
