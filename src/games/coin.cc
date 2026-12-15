@@ -1,13 +1,14 @@
+#include <cstdio>
 #include <print>
 #include <unistd.h>
 
 #include "io/getinputcoin.h"
-#include "io/makebid.h"
 #include "Tlib/Tlib.h"
 #include "Games/coin.h"
+#include "Renderer/TerminalColorANSI.h"
 #include "Data.hpp"
 
-extern "C" int cmpwin(int coinresult, int* money, int * bid, int userguess);
+extern "C" int cmpwin(int coinresult, int* money, int userguess);
 
 void 
 animate(int coinresult);
@@ -15,14 +16,13 @@ animate(int coinresult);
 void 
 coingame(PlayerData &PD)
 {
-    if (makebid(PD) != 0) {return;}
     if (getcoininput(PD.coinget) != 0) { return; }
     int coingamble = Tlib::TRandom(0, 1);
 
     animate(coingamble);
 
-    if (cmpwin(coingamble, &PD.Money, &PD.bid, PD.coinget) != 0) { /* TODO loss message */ }
-    else { /* TODO WIN MESSAGE */  }
+    if (cmpwin(coingamble, &PD.Money, PD.coinget) != 0) { std::println("{} HAHAHAHAHA, TOO BAD FOR YOU! \n {}", ANSI_RED, ANSI_RESET); sleep(2); }
+    else { std::println("{} you are too lucky ( \n {}", ANSI_RED, ANSI_RESET); sleep(2); }
 }
 
 
@@ -33,13 +33,13 @@ animate(int coinresult)
 
     Tlib::Tclear();
 
-    for (int c = 0; c < 10; c++)
+    for (int c = 0; c < 500; c++)
     {
         
         int select = Tlib::TRandom(0,1);
-        std::println("{}\n", n[select]);
-        sleep(1);
+        std::print("{}", n[select]); std::fflush(stdout);
+        usleep(10000); 
     }
-    std::println("{}\n", coinresult);
+    std::println("\n{} {} {}\n",ANSI_RED, coinresult, ANSI_RESET);
     sleep(1);
 }
