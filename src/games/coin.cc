@@ -33,7 +33,7 @@ animate(int coinresult)
 
     Tlib::Tclear();
 
-    for (int c = 0; c < 500; c++)
+    for (int c = 0; c < 1000; c++)
     {
         
         int select = Tlib::TRandom(0,1);
