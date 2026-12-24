@@ -9,8 +9,7 @@
 
 #include "Games/slots.h"
 
-extern "C" int cmpjackpot(int data, int* m, int* bid);
-int cmpcommon(int data, int & money, int bid, int is);
+extern "C" int COMPAREJACKPOT(int data, int* m, int* bid);
 
 struct SlotsChance {
   float MAX_ROLL;
@@ -32,7 +31,7 @@ slots(PlayerData &PD)
 {
   if (makebid(PD) != 0 ) { return; }
   int jackpotroll = Tlib::TRandom(100, 777);
-  if (cmpjackpot(jackpotroll, &PD.Money, &PD.bid) != 0)
+  if (COMPAREJACKPOT(jackpotroll, &PD.Money, &PD.bid) != 0)
   {
     std::println("Jackpot! [ 7 ] [ 7 ] [ 7 ]");
     sleep(3);

@@ -8,7 +8,7 @@
 #include "Renderer/TerminalColorANSI.h"
 #include "Data.hpp"
 
-extern "C" int cmpwin(int coinresult, int* money, int userguess);
+extern "C" int COMPAREWIN(int coinresult, int* money, int userguess);
 
 void 
 animate(int coinresult);
@@ -21,7 +21,7 @@ coingame(PlayerData &PD)
 
     animate(coingamble);
 
-    if (cmpwin(coingamble, &PD.Money, PD.coinget) != 0) { std::println("{} HAHAHAHAHA, TOO BAD FOR YOU! \n {}", ANSI_RED, ANSI_RESET); sleep(2); }
+    if (COMPAREWIN(coingamble, &PD.Money, PD.coinget) != 0) { std::println("{} HAHAHAHAHA, TOO BAD FOR YOU! \n {}", ANSI_RED, ANSI_RESET); sleep(2); }
     else { std::println("{} you are too lucky ( \n {}", ANSI_RED, ANSI_RESET); sleep(2); }
 }
 

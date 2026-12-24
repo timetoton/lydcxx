@@ -1,11 +1,17 @@
 section .text
-global cmpjackpot
 
-cmpjackpot:
-   xor eax,eax
-   mov ecx, dword [rdx]
-   lea ecx, [rcx*8 + 7777]
-   cmp edi,777
-   cmove eax,ecx
-   add dword[rsi], eax
-   ret
+global COMPAREJACKPOT
+
+; RDX BET ADDRESS (THE THIRD ARGUMENT IN A FUNCTION PROTOTYPE)
+
+COMPAREJACKPOT:
+   XOR EAX, EAX
+   MOV ECX, DWORD [RDX]
+
+   LEA ECX, [RCX*8 + 7777]
+
+   CMP EDI, 777
+
+   CMOVE EAX, ECX
+   ADD DWORD[RSI], EAX
+   RET
