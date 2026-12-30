@@ -38,7 +38,7 @@ animate(int coinresult)
         
         int select = Tlib::TRandom(0,1);
         std::print("{}", n[select]); std::fflush(stdout);
-        usleep(10000); 
+        usleep(1000); 
     }
     std::println("\n{} {} {}\n",ANSI_RED, coinresult, ANSI_RESET);
     sleep(1);
