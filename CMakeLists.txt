@@ -8,6 +8,8 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+set(CMAKE_ASM_NASM_FLAGS_DEBUG "-g -F dwarf")
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -32,6 +34,7 @@ add_executable(lyd
     src/ASMC/clear.asm
     src/ASMC/cmpjackpot.asm
     src/ASMC/cmpwincoin.asm
+    src/ASMC/iswin.asm
 
     src/games/slots.cc
     src/games/coin.cc

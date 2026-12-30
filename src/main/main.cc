@@ -32,7 +32,7 @@ main(int argc, char * argv[])
     {
         Tlib::Tclear();
         splash();
-        if (iswin(Data)) { continue;  }
+        if (!iswin(Data)) { break;  }
         Balance(Data.Money);
         menu();
         GetInput(Data.input);
