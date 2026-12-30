@@ -1,5 +1,7 @@
 // See the LICENSE file for license information.
 
+#include <cstring>
+
 #include "Renderer/splash.h"
 #include "Renderer/balance.h"
 #include "Renderer/menu.h"
@@ -15,11 +17,15 @@
 #include "Data.hpp"
 
 int
-main(void)
+main(int argc, char * argv[])
 {
     PlayerData Data = {.Money = 1000, .input = 0, .bid = 0, .coinget = 0, .gamestate = true};
 
-    PlayHistory();
+
+    if (argc > 1 && std::strcmp(argv[1], "--skip") == 0 )
+    {
+        /* nothing */
+    } else { PlayHistory(); }
     
 
     while (Data.gamestate)
