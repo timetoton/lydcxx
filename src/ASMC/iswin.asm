@@ -1,5 +1,5 @@
-; money rdi 
-; state rsi
+; money rdi (int *)
+; state rsi (bool *)
 
 section .rodata
    msg: db "You're bankrupt Looks like the cat will be hels as collateral forever", 
@@ -9,15 +9,16 @@ section .text
    global asmiswin
 
 
+
 asmiswin:
-    mov eax, 2000000 
-    cmp dword [rdi], eax 
+    cmp dword [rdi], 2000000 
     jne .comparem
 
     movzx eax, byte [rsi]
     xor eax, 1
     mov byte [rsi], al
     ret
+
 .comparem:
    cmp dword [rdi], 0
    jg .compareequal
