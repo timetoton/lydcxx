@@ -1,6 +1,12 @@
 // See the LICENSE file for license information.
 
-#pragma once
+#ifdef __cplusplus 
+extern "C" {
+#endif 
 
 void
-menu();
+menu(void);
+
+#ifdef __cplusplus 
+}
+#endif

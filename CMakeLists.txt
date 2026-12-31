@@ -20,7 +20,7 @@ add_executable(lyd
     src/main/main.cc
     src/renderer/splash.c
     src/renderer/balance.cc
-    src/renderer/menu.cc
+    src/renderer/menu.c
     src/renderer/history.cc
     src/renderer/getcolorforbalance.cc
 
